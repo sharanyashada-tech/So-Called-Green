@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>So-Called Green</title>
+
+<h1>So-Called Green: Cosmetic Greenwashing Detector</h1>
+<p>Take or upload a photo of a label, fix any mistakes, then press Check.</p>
+<input type="file" id="photo" accept="image/*"><br><br>
+<textarea id="label" rows="8" cols="35" placeholder="Label text"></textarea><br>
+<button id="check">Check</button>
+<p id="result" style="white-space: pre-line"></p>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script>
+// My lists
+const ecolabels = "safer choice,green seal,ecologo,eu ecolabel,cradle to cradle,usda organic,cosmos,ecocert,nsf/ansi 305,natrue,demeter,oregon tilth,texas certified organic,organic content standard,fsc,fairwild,wildlife friendly,nsf sustainability,carbon neutral certification,climeco,environmental product declaration,ok compost,bpi certified,npa natural seal,fairtrade,fair for life,sourced for good".split(",");
+
+const ingredients = "oxybenzone,octinoxate,homosalate,benzophenone,padimate o,paba,nano,microbead,glitter,polyethylene,polypropylene,acrylates copolymer,carbomer,polyacrylate-13,c10-30 alkyl acrylate crosspolymer,siloxane,cyclopentasiloxane,cyclotetrasiloxane,cyclohexasiloxane,fragrance,limonene,pinene,musk ketone,paraben,butylparaben,methylparaben,bha,bht,dmdm hydantoin,quaternium-15,diazolidinyl urea,imidazolidinyl urea,sodium lauryl sulfate,sls,sodium laureth sulfate,sles,nonoxynol,ceteareth-20,ethanolamine,triclosan,phthalate,dep,ptfe,pfoa,pfas,lead acetate,p-phenylenediamine,resorcinol,toluene,hydroquinone,petrolatum,mineral oil".split(",");
+
+const vagueWords = "bio,biodegradable,carbon neutral,climate friendly,compostable,degradable,eco,environmentally friendly,green,ocean plastic,plant-based,plastic-free,recycled,recyclable,reusable,natural,clean,earth,cleanest,cutting-edge,most sustainable".split(",");
+
+const $ = id => document.getElementById(id);
+
+// Is the label saying the product does NOT have this ingredient?
+function isFree(text, item) {
+  return ["free of ", "without ", "no ", "0% "].some(w => text.includes(w + item))
+    || [" free", "-free"].some(w => text.includes(item + w))
+    || ([" &", " and"].some(w => text.includes(item + w)) && text.includes("free"))
+    || (/free of|\bno |0%/.test(text) && [", ", "and ", "& "].some(w => text.includes(w + item)));
+}
+
+// Read the words in the photo
+$("photo").onchange = async function () {
+  if (!this.files[0]) return;
+  $("label").value = "";
+  $("result").textContent = "Reading photo...";
+  try {
+    const { data } = await Tesseract.recognize(this.files[0], "eng");
+    $("label").value = data.text;
+    $("result").textContent = "Check the text, then press Check.";
+  } catch (error) {
+    $("result").textContent = "Couldn't read that photo. Try another one.";
+  }
+};
+
+// Check the label
+$("check").onclick = () => {
+  const text = $("label").value.toLowerCase().replace(/\s+/g, " ").trim();
+  if (!text) {
+    $("result").textContent = "Add a photo or type the label first.";
+    return;
+  }
+  const labels = ecolabels.filter(w => text.includes(w));
+  const flagged = ingredients.filter(w => text.includes(w) && !isFree(text, w));
+  const vague = vagueWords.filter(w => text.includes(w));
+  const show = list => list.join(", ") || "None found";
+
+  $("result").textContent =
+    "Ecolabels: " + show(labels) +
+    "\nVague words: " + show(vague) +
+    "\nFlagged ingredients: " + show(flagged) +
+    "\nVerdict: This product " +
+    (labels.length ? "has an ecolabel(s) to support it." : "has vague claims.");
+};
+</script>
