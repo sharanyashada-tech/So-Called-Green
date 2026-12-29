@@ -1,11 +1,11 @@
 # So-Called Green: Cosmetic Greenwashing Detector
 
-An app that checks cosmetic and personal care packaging for vague eco claims, harmful ingredients, and ecolabels. Created for the SJCOE STEAM Fair (Investigative – Engineering).
+"So-Called Green" is an application that detects greenwashing on cosmetic packaging by scanning vague eco claims, harmful ingredients, and ecolabels. This project was created for the SJCOE STEAM Fair.
 
 **Try it:** https://sharanyashada-tech.github.io/So-Called-Green/
 
 ## Why I made it
-Many products use words like "natural," "eco," or "clean" without proof. This app helps people look closer at what a label really says.
+I made this application because I wanted to help shoppers question eco claims on products and make better-informed choices on the products they buy.
 
 ## How to use it
 1. Take or upload a clear photo of a product label, or type the text.
@@ -13,10 +13,7 @@ Many products use words like "natural," "eco," or "clean" without proof. This ap
 3. Press **Check**.
 
 ## What it shows
-- Ecolabels found
-- Vague words found
-- Flagged ingredients
-- A verdict: whether the product has an ecolabel to support it
+It shows any ecolabels found, vague words found, and flagged ingredients. It also shows a final "verdict" that shows if there were any ecolabels found. If any of the 27 environmental ecolabels are found on the product, the product has a third-party(s) support for at least one environmental claim.
 
 ## How it works
 Tesseract.js, a machine learning text reader, turns the photo into text. The code then compares that text to my lists of ecolabels, vague words, and ingredients.
@@ -25,10 +22,11 @@ Tesseract.js, a machine learning text reader, turns the photo into text. The cod
 Scratch (first prototype), HTML, JavaScript, and Tesseract.js
 
 ## Limitations
-- It reads words, not logo pictures.
-- Blurry, curved, or small text may be read incorrectly.
-- It only finds items on my lists.
+- This application can only read words, not logo pictures.
+- Any blurry, curved, or small text may be read incorrectly.
+- This application only finds items on my lists.
 - A verdict is not proof that a product is safe or eco-friendly.
+- A product that does not receive a good verdict is not necessarily harmful to the environment. It only means the application did not find an ecolabel on the packaging to support its claims. This could mean it did not read the ecolabel correctly.
 
 ## Future improvements
 - Recognize ecolabel logos with Teachable Machine
