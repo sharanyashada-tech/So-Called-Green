@@ -13,7 +13,7 @@ I made this application because I wanted to help shoppers question eco claims on
 3. Press **Check**.
 
 ## What it shows
-It shows any ecolabels found, vague words found, and flagged ingredients. It also shows a final "verdict" that shows if there were any ecolabels found. If any of the 27 environmental ecolabels are found on the product, the product has a third-party(s) support for at least one environmental claim.
+It shows any ecolabels, vague words, and flagged ingredients found. It also shows a final "verdict" that shows if there were any ecolabels found. If any one of the 27 environmental ecolabels in this application are found on the product, the product has a third-party(s) support for at least one environmental claim.
 
 ## How it works
 Tesseract.js, a machine learning text reader, turns the photo into text. The code then compares that text to my lists of ecolabels, vague words, and ingredients.
