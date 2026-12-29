@@ -51,7 +51,9 @@ $("check").onclick = () => {
     return;
   }
   const labels = ecolabels.filter(w => text.includes(w));
-  const flagged = ingredients.filter(w => text.includes(w) && !isFree(text, w));
+   const [claims, ...rest] = text.split(/ingredients ?[:;]/);
+  const list = rest.join(" ");
+  const flagged = ingredients.filter(w => list.includes(w) || (claims.includes(w) && !isFree(claims, w)));
   const vague = vagueWords.filter(w => text.includes(w));
   const show = list => list.join(", ") || "None found";
 
